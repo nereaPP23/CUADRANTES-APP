@@ -1,0 +1,7 @@
+{
+  "name": "cuadrantes",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
