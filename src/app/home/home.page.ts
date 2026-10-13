@@ -7,7 +7,10 @@ import { Component } from '@angular/core';
   standalone: false,
 })
 export class HomePage {
-
   constructor() {}
 
+  async ngOnInit() {
+    const respuesta = await (window as any).api?.ping();
+    console.log('Respuesta:', respuesta);
+  }
 }
