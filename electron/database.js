@@ -1,0 +1,63 @@
+const Database = require("better-sqlite3");
+const path = require("path");
+const { app } = require("electron");
+
+let db;
+
+function initDatabase() {
+  const dbPath = path.join(app.getPath("userData"), "cuadrantes.db");
+  db = new Database(dbPath);
+  db.pragma("journal_mode = WAL");
+  db.pragma("foreign_keys = ON");
+
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS vigilantes (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      nombre TEXT NOT NULL,
+      activo INTEGER NOT NULL DEFAULT 1
+    );
+
+    CREATE TABLE IF NOT EXISTS turnos (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      codigo TEXT NOT NULL UNIQUE,
+      descripcion TEXT,
+      hora_inicio TEXT,
+      hora_fin TEXT,
+      horas_totales REAL NOT NULL DEFAULT 0,
+      horas_nocturnas REAL NOT NULL DEFAULT 0,
+      color TEXT DEFAULT '#3880ff'
+    );
+
+    CREATE TABLE IF NOT EXISTS festivos (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      fecha TEXT NOT NULL UNIQUE,
+      descripcion TEXT
+    );
+
+    CREATE TABLE IF NOT EXISTS cuadrantes (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      anio INTEGER NOT NULL,
+      mes INTEGER NOT NULL,
+      servicio TEXT,
+      puesto TEXT,
+      UNIQUE (anio, mes, servicio)
+    );
+
+    CREATE TABLE IF NOT EXISTS asignaciones (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      cuadrante_id INTEGER NOT NULL REFERENCES cuadrantes(id) ON DELETE CASCADE,
+      vigilante_id INTEGER NOT NULL REFERENCES vigilantes(id) ON DELETE CASCADE,
+      dia INTEGER NOT NULL,
+      turno_codigo TEXT NOT NULL,
+      UNIQUE (cuadrante_id, vigilante_id, dia)
+    );
+  `);
+
+  return db;
+}
+
+function getDb() {
+  return db;
+}
+
+module.exports = { initDatabase, getDb };

@@ -11,6 +11,8 @@ export class HomePage {
 
   async ngOnInit() {
     const respuesta = await (window as any).api?.ping();
+    const tablas = await (window as any).api?.dbTest();
+    console.log('Tablas:', tablas);
     console.log('Respuesta:', respuesta);
   }
 }

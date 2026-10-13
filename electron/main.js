@@ -1,5 +1,6 @@
 const { app, BrowserWindow, ipcMain } = require("electron");
 const path = require("path");
+const { initDatabase, getDb } = require("./database");
 
 const isDev = !app.isPackaged;
 
@@ -26,7 +27,19 @@ function createWindow() {
 
 ipcMain.handle("ping", () => "pong desde Electron");
 
-app.whenReady().then(createWindow);
+ipcMain.handle("db:test", () => {
+  const tablas = getDb()
+    .prepare(
+      "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'",
+    )
+    .all();
+  return tablas.map((t) => t.name);
+});
+
+app.whenReady().then(() => {
+  initDatabase();
+  createWindow();
+});
 
 app.on("window-all-closed", () => {
   if (process.platform !== "darwin") app.quit();

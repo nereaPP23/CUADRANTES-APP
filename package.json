@@ -12,7 +12,8 @@
     "test": "ng test",
     "lint": "ng lint",
     "electron:dev": "concurrently -k \"ionic serve --no-open\" \"wait-on http://localhost:8100 && electron .\"",
-    "electron:prod": "ionic build -- --base-href=./ && electron ."
+    "electron:prod": "ionic build -- --base-href=./ && electron .",
+    "postinstall": "electron-builder install-app-deps"
   },
   "private": true,
   "dependencies": {
@@ -29,6 +30,7 @@
     "@capacitor/keyboard": "8.0.6",
     "@capacitor/status-bar": "8.0.4",
     "@ionic/angular": "^9.0.0",
+    "better-sqlite3": "^13.0.3",
     "ionicons": "^8.1.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
@@ -39,6 +41,7 @@
     "@angular/compiler-cli": "22.1.7",
     "@angular/language-service": "22.1.7",
     "@capacitor/cli": "8.5.3",
+    "@electron/rebuild": "^4.2.1",
     "@ionic/angular-toolkit": "^13.0.0",
     "angular-eslint": "22.5.0",
     "concurrently": "^10.0.6",
