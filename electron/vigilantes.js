@@ -30,6 +30,8 @@ function registrarVigilantes() {
     const datos = {};
     for (const c of CAMPOS) datos[c] = String(v[c] ?? "").trim();
     datos.dni = datos.dni.toUpperCase().replace(/[\s-]/g, "");
+    datos.telefono = datos.telefono.replace(/\D/g, "");
+    datos.movil = datos.movil.replace(/\D/g, "");
     datos.foto = v.foto || null;
 
     if (!datos.nombre || !datos.apellido1 || !datos.dni) {

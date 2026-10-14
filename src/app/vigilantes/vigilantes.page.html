@@ -146,19 +146,27 @@
           ></ion-input>
 
           <ion-input
-            class="c4"
+            class="c6"
             label="Teléfono"
             labelPlacement="floating"
             fill="outline"
+            type="tel"
+            inputmode="numeric"
+            maxlength="9"
             formControlName="telefono"
+            (ionInput)="soloNumeros('telefono', $event)"
             [readonly]="!editando"
           ></ion-input>
           <ion-input
-            class="c4"
+            class="c6"
             label="Móvil"
             labelPlacement="floating"
             fill="outline"
+            type="tel"
+            inputmode="numeric"
+            maxlength="9"
             formControlName="movil"
+            (ionInput)="soloNumeros('movil', $event)"
             [readonly]="!editando"
           ></ion-input>
           <ion-input

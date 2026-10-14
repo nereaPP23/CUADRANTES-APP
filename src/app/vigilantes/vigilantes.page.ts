@@ -1,4 +1,10 @@
-import { Component, OnInit, ViewChild, inject } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  ViewChild,
+  inject,
+  ChangeDetectorRef,
+} from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { AlertController, IonSearchbar, ToastController } from '@ionic/angular';
 import { Vigilante } from '../models/vigilante';
@@ -18,6 +24,7 @@ export class VigilantesPage implements OnInit {
   private alertCtrl = inject(AlertController);
   private toastCtrl = inject(ToastController);
   private service = inject(VigilantesService);
+  private cdr = inject(ChangeDetectorRef);
 
   @ViewChild('buscador') buscador?: IonSearchbar;
 
@@ -157,6 +164,7 @@ export class VigilantesPage implements OnInit {
   async borrar() {
     const v = this.actual;
     if (!v) return;
+
     const alert = await this.alertCtrl.create({
       header: 'Borrar vigilante',
       message: `¿Seguro que quieres borrar a ${v.nombre} ${v.apellido1}? También se eliminarán sus turnos en los cuadrantes.`,
@@ -168,9 +176,33 @@ export class VigilantesPage implements OnInit {
     await alert.present();
     const { role } = await alert.onDidDismiss();
     if (role !== 'destructive') return;
-    await this.service.eliminar(v.id!);
-    await this.cargar();
-    this.aviso('Vigilante borrado');
+
+    try {
+      await this.service.eliminar(v.id!);
+    } catch {
+      await this.aviso('No se pudo borrar el vigilante', 'danger');
+      return;
+    }
+
+    // Quitarlo de la pantalla al momento
+    this.vigilantes = this.vigilantes.filter((x) => x.id !== v.id);
+
+    if (this.vigilantes.length) {
+      this.mostrar(Math.min(this.indice, this.vigilantes.length - 1));
+    } else {
+      this.indice = -1;
+      this.modo = 'vista';
+      this.form.reset();
+    }
+
+    this.cdr.detectChanges();
+    await this.aviso('Vigilante borrado');
+  }
+
+  soloNumeros(campo: 'telefono' | 'movil', ev: any) {
+    const limpio = String(ev.target.value ?? '').replace(/\D/g, '');
+    ev.target.value = limpio;
+    this.form.controls[campo].setValue(limpio);
   }
 
   buscar() {
