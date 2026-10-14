@@ -1,0 +1,96 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-menu-button></ion-menu-button></ion-buttons>
+    <ion-title>Turnos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="contenedor">
+    <!-- Lista de turnos -->
+    <div class="tarjeta">
+      <h3>Turnos definidos</h3>
+      <div class="lista" *ngIf="turnos.length; else vacio">
+        <div
+          class="fila"
+          *ngFor="let t of turnos"
+          [class.activa]="t.id === seleccionado?.id"
+          (click)="seleccionar(t)"
+        >
+          <span class="codigo">{{ t.codigo }}</span>
+          <span class="horario">De {{ t.hora_inicio }} a {{ t.hora_fin }}</span>
+          <span class="total">Total {{ duracion(t.horas_totales) }}</span>
+          <span class="noct">
+            <ion-icon name="moon-outline"></ion-icon> {{
+            duracion(t.horas_nocturnas) }}
+          </span>
+        </div>
+      </div>
+      <ng-template #vacio>
+        <p class="vacio">
+          Todavía no hay turnos. Crea el primero con el formulario de abajo.
+        </p>
+      </ng-template>
+    </div>
+
+    <!-- Formulario -->
+    <div class="tarjeta" [formGroup]="form">
+      <h3>
+        {{ modo === 'nuevo' ? 'Nuevo turno' : modo === 'edicion' ? 'Editando
+        turno' : 'Turno ' + seleccionado?.codigo }}
+      </h3>
+      <div class="campos">
+        <ion-input
+          label="Código *"
+          labelPlacement="stacked"
+          fill="outline"
+          maxlength="6"
+          placeholder="Ej.: N2"
+          formControlName="codigo"
+          (ionInput)="codigoEnMayusculas($event)"
+          errorText="Solo letras y números"
+        ></ion-input>
+        <ion-input
+          label="Hora de entrada *"
+          labelPlacement="stacked"
+          fill="outline"
+          type="time"
+          formControlName="entrada"
+          errorText="Obligatoria"
+        ></ion-input>
+        <ion-input
+          label="Hora de salida *"
+          labelPlacement="stacked"
+          fill="outline"
+          type="time"
+          formControlName="salida"
+          errorText="Obligatoria"
+        ></ion-input>
+      </div>
+    </div>
+
+    <!-- Botones -->
+    <div class="acciones">
+      <button
+        class="accion principal"
+        (click)="guardar()"
+        [disabled]="modo === 'vista'"
+      >
+        <ion-icon name="save-outline"></ion-icon>Guardar
+      </button>
+      <button class="accion" (click)="editar()" [disabled]="modo !== 'vista'">
+        <ion-icon name="create-outline"></ion-icon>Editar
+      </button>
+      <button class="accion" (click)="borrar()" [disabled]="modo !== 'vista'">
+        <ion-icon name="trash-outline"></ion-icon>Borrar
+      </button>
+      <button
+        class="accion"
+        (click)="cancelar()"
+        [disabled]="modo === 'nuevo' && form.pristine"
+      >
+        <ion-icon name="close-outline"></ion-icon>Cancelar
+      </button>
+    </div>
+  </div>
+</ion-content>

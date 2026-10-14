@@ -16,6 +16,10 @@ const routes: Routes = [
     path: 'vigilantes',
     loadChildren: () => import('./vigilantes/vigilantes.module').then( m => m.VigilantesPageModule)
   },
+  {
+    path: 'turnos',
+    loadChildren: () => import('./turnos/turnos.module').then( m => m.TurnosPageModule)
+  },
 ];
 
 @NgModule({
