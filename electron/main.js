@@ -1,6 +1,7 @@
 const { app, BrowserWindow, ipcMain } = require("electron");
 const path = require("path");
 const { initDatabase, getDb } = require("./database");
+const { registrarVigilantes } = require("./vigilantes");
 
 const isDev = !app.isPackaged;
 
@@ -38,6 +39,7 @@ ipcMain.handle("db:test", () => {
 
 app.whenReady().then(() => {
   initDatabase();
+  registrarVigilantes();
   createWindow();
 });
 

@@ -12,9 +12,21 @@ function initDatabase() {
 
   db.exec(`
     CREATE TABLE IF NOT EXISTS vigilantes (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      nombre TEXT NOT NULL,
-      activo INTEGER NOT NULL DEFAULT 1
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        placa TEXT DEFAULT '',
+        nombre TEXT NOT NULL,
+        apellido1 TEXT NOT NULL,
+        apellido2 TEXT DEFAULT '',
+        dni TEXT NOT NULL UNIQUE,
+        direccion TEXT DEFAULT '',
+        cp TEXT DEFAULT '',
+        poblacion TEXT DEFAULT '',
+        provincia TEXT DEFAULT '',
+        telefono TEXT DEFAULT '',
+        movil TEXT DEFAULT '',
+        email TEXT DEFAULT '',
+        servicio TEXT DEFAULT '',
+        foto TEXT
     );
 
     CREATE TABLE IF NOT EXISTS turnos (

@@ -1,0 +1,296 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-menu-button></ion-menu-button></ion-buttons>
+    <ion-title>Vigilantes</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="contenedor">
+    <!-- ===== FICHA ===== -->
+    <ng-container *ngIf="pantalla === 'ficha'">
+      <div class="tarjeta" [formGroup]="form">
+        <div class="cabecera">
+          <div
+            class="foto"
+            [class.editable]="editando"
+            (click)="editando && fotoInput.click()"
+          >
+            <img
+              *ngIf="form.controls.foto.value; else sinFoto"
+              [src]="form.controls.foto.value"
+              alt="Foto"
+            />
+            <ng-template #sinFoto>
+              <ion-icon name="person-outline"></ion-icon>
+              <span
+                >{{ editando ? 'Haz clic para añadir una foto' : 'Sin foto'
+                }}</span
+              >
+            </ng-template>
+          </div>
+          <input
+            #fotoInput
+            type="file"
+            accept="image/*"
+            hidden
+            (change)="onFoto($event)"
+          />
+
+          <div>
+            <h2>
+              {{ nombreCompleto || (modo === 'nuevo' ? 'Nuevo vigilante' : 'Sin
+              vigilantes todavía') }}
+            </h2>
+            <span class="etiqueta" *ngIf="editando"
+              >{{ modo === 'nuevo' ? 'Nuevo registro' : 'Editando' }}</span
+            >
+            <a
+              class="enlace"
+              *ngIf="editando && form.controls.foto.value"
+              (click)="quitarFoto()"
+              >Quitar foto</a
+            >
+          </div>
+        </div>
+
+        <div class="rejilla">
+          <ion-input
+            class="c3"
+            label="Nº Placa"
+            labelPlacement="floating"
+            fill="outline"
+            formControlName="placa"
+            [readonly]="!editando"
+          ></ion-input>
+
+          <div class="c5 con-boton">
+            <ion-input
+              label="DNI / NIF *"
+              labelPlacement="floating"
+              fill="outline"
+              maxlength="9"
+              formControlName="dni"
+              [errorText]="errorDni"
+              [readonly]="!editando"
+            ></ion-input>
+            <ion-button
+              fill="outline"
+              (click)="ponerLetra()"
+              [disabled]="!editando"
+              >Letra</ion-button
+            >
+          </div>
+
+          <div class="c4"></div>
+
+          <ion-input
+            class="c4"
+            label="Nombre *"
+            labelPlacement="floating"
+            fill="outline"
+            formControlName="nombre"
+            errorText="Obligatorio"
+            [readonly]="!editando"
+          ></ion-input>
+          <ion-input
+            class="c4"
+            label="Apellido 1 *"
+            labelPlacement="floating"
+            fill="outline"
+            formControlName="apellido1"
+            errorText="Obligatorio"
+            [readonly]="!editando"
+          ></ion-input>
+          <ion-input
+            class="c4"
+            label="Apellido 2"
+            labelPlacement="floating"
+            fill="outline"
+            formControlName="apellido2"
+            [readonly]="!editando"
+          ></ion-input>
+
+          <ion-input
+            class="c8"
+            label="Dirección"
+            labelPlacement="floating"
+            fill="outline"
+            formControlName="direccion"
+            [readonly]="!editando"
+          ></ion-input>
+          <ion-input
+            class="c4"
+            label="C. Postal"
+            labelPlacement="floating"
+            fill="outline"
+            formControlName="cp"
+            [readonly]="!editando"
+          ></ion-input>
+
+          <ion-input
+            class="c6"
+            label="Población"
+            labelPlacement="floating"
+            fill="outline"
+            formControlName="poblacion"
+            [readonly]="!editando"
+          ></ion-input>
+          <ion-input
+            class="c6"
+            label="Provincia"
+            labelPlacement="floating"
+            fill="outline"
+            formControlName="provincia"
+            [readonly]="!editando"
+          ></ion-input>
+
+          <ion-input
+            class="c4"
+            label="Teléfono"
+            labelPlacement="floating"
+            fill="outline"
+            formControlName="telefono"
+            [readonly]="!editando"
+          ></ion-input>
+          <ion-input
+            class="c4"
+            label="Móvil"
+            labelPlacement="floating"
+            fill="outline"
+            formControlName="movil"
+            [readonly]="!editando"
+          ></ion-input>
+          <ion-input
+            class="c4"
+            label="E-Mail"
+            labelPlacement="floating"
+            fill="outline"
+            type="email"
+            formControlName="email"
+            errorText="E-mail no válido"
+            [readonly]="!editando"
+          ></ion-input>
+
+          <ion-input
+            class="c12"
+            label="Servicio"
+            labelPlacement="floating"
+            fill="outline"
+            formControlName="servicio"
+            [readonly]="!editando"
+          ></ion-input>
+        </div>
+      </div>
+
+      <!-- Botones -->
+      <div class="acciones">
+        <button class="accion" (click)="nuevo()" [disabled]="editando">
+          <ion-icon name="person-add-outline"></ion-icon>Nuevo
+        </button>
+        <button
+          class="accion principal"
+          (click)="guardar()"
+          [disabled]="!editando"
+        >
+          <ion-icon name="save-outline"></ion-icon>Guardar
+        </button>
+        <button
+          class="accion"
+          (click)="editar()"
+          [disabled]="editando || !actual"
+        >
+          <ion-icon name="create-outline"></ion-icon>Editar
+        </button>
+        <button
+          class="accion"
+          (click)="borrar()"
+          [disabled]="editando || !actual"
+        >
+          <ion-icon name="trash-outline"></ion-icon>Borrar
+        </button>
+        <button class="accion" (click)="buscar()" [disabled]="editando">
+          <ion-icon name="search-outline"></ion-icon>Buscar
+        </button>
+        <button class="accion" (click)="listado()" [disabled]="editando">
+          <ion-icon name="list-outline"></ion-icon>Listado
+        </button>
+        <button
+          class="accion"
+          (click)="irACuadrantes()"
+          [disabled]="editando || !actual"
+        >
+          <ion-icon name="calendar-outline"></ion-icon>Cuadrantes
+        </button>
+        <button class="accion" (click)="cancelar()" [disabled]="!editando">
+          <ion-icon name="close-outline"></ion-icon>Cancelar
+        </button>
+      </div>
+
+      <!-- Navegación entre registros -->
+      <div class="navegacion">
+        <button (click)="primero()" [disabled]="editando || indice <= 0">
+          <ion-icon name="play-skip-back-outline"></ion-icon>
+        </button>
+        <button (click)="anterior()" [disabled]="editando || indice <= 0">
+          <ion-icon name="chevron-back-outline"></ion-icon>
+        </button>
+        <span
+          >{{ vigilantes.length ? 'Registro ' + (indice + 1) + ' de ' +
+          vigilantes.length : 'Sin registros' }}</span
+        >
+        <button
+          (click)="siguiente()"
+          [disabled]="editando || indice >= vigilantes.length - 1"
+        >
+          <ion-icon name="chevron-forward-outline"></ion-icon>
+        </button>
+        <button
+          (click)="ultimo()"
+          [disabled]="editando || indice >= vigilantes.length - 1"
+        >
+          <ion-icon name="play-skip-forward-outline"></ion-icon>
+        </button>
+      </div>
+    </ng-container>
+
+    <!-- ===== LISTADO / BUSCAR ===== -->
+    <ng-container *ngIf="pantalla === 'listado'">
+      <div class="tarjeta">
+        <div class="listado-cab">
+          <ion-searchbar
+            #buscador
+            [(ngModel)]="filtro"
+            [debounce]="150"
+            placeholder="Buscar por nombre, DNI, placa o servicio"
+          ></ion-searchbar>
+          <ion-button fill="outline" (click)="mostrar(indice >= 0 ? indice : 0)"
+            >Volver a la ficha</ion-button
+          >
+        </div>
+
+        <table class="tabla" *ngIf="filtrados.length; else vacio">
+          <thead>
+            <tr>
+              <th>Placa</th>
+              <th>Nombre</th>
+              <th>DNI / NIF</th>
+              <th>Servicio</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let v of filtrados" (click)="abrir(v)">
+              <td>{{ v.placa }}</td>
+              <td>{{ v.apellido1 }} {{ v.apellido2 }}, {{ v.nombre }}</td>
+              <td>{{ v.dni }}</td>
+              <td>{{ v.servicio }}</td>
+            </tr>
+          </tbody>
+        </table>
+        <ng-template #vacio
+          ><p class="vacio">No hay vigilantes que coincidan.</p></ng-template
+        >
+      </div>
+    </ng-container>
+  </div>
+</ion-content>

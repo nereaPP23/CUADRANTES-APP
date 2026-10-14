@@ -12,6 +12,10 @@ const routes: Routes = [
     redirectTo: 'home',
     pathMatch: 'full',
   },
+  {
+    path: 'vigilantes',
+    loadChildren: () => import('./vigilantes/vigilantes.module').then( m => m.VigilantesPageModule)
+  },
 ];
 
 @NgModule({

@@ -8,4 +8,8 @@ import { Component } from '@angular/core';
 })
 export class AppComponent {
   constructor() {}
+
+  paginas = [
+    { titulo: 'Vigilantes', url: '/vigilantes', icono: 'people-outline' },
+  ];
 }
