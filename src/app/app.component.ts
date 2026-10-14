@@ -13,5 +13,6 @@ export class AppComponent {
     { titulo: 'Inicio', url: '/home', icono: 'home-outline' },
     { titulo: 'Vigilantes', url: '/vigilantes', icono: 'people-outline' },
     { titulo: 'Turnos', url: '/turnos', icono: 'time-outline' },
+    { titulo: 'Festivos', url: '/festivos', icono: 'flag-outline' },
   ];
 }

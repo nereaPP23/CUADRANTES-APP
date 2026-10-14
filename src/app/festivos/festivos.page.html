@@ -1,0 +1,130 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-menu-button></ion-menu-button></ion-buttons>
+    <ion-title>Festivos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="contenedor">
+    <!-- Año y festivos nacionales -->
+    <div class="tarjeta barra">
+      <ion-select
+        label="Año"
+        labelPlacement="stacked"
+        fill="outline"
+        interface="popover"
+        [value]="anio"
+        (ionChange)="cambiarAnio($event.detail.value)"
+      >
+        <ion-select-option *ngFor="let a of anios" [value]="a"
+          >{{ a }}</ion-select-option
+        >
+      </ion-select>
+      <ion-button fill="outline" (click)="nacionales()">
+        <ion-icon slot="start" name="flag-outline"></ion-icon>
+        Añadir festivos nacionales de {{ anio }}
+      </ion-button>
+    </div>
+
+    <!-- Lista -->
+    <div class="tarjeta">
+      <h3>
+        Festivos de {{ anio }}
+        <span class="contador">{{ festivos.length }}</span>
+      </h3>
+      <div class="lista" *ngIf="festivos.length; else vacio">
+        <div
+          class="fila"
+          *ngFor="let f of festivos"
+          [class.activa]="f.id === seleccionado?.id"
+          (click)="seleccionar(f)"
+        >
+          <span class="fecha">{{ fechaLarga(f) }}</span>
+          <span class="semana" [class.finde]="esFinDeSemana(f)"
+            >{{ diaSemana(f) }}</span
+          >
+          <span class="desc">{{ f.descripcion }}</span>
+        </div>
+      </div>
+      <ng-template #vacio>
+        <p class="vacio">
+          No hay festivos en {{ anio }}. Añade los nacionales con el botón o
+          crea uno con el formulario.
+        </p>
+      </ng-template>
+      <p class="nota">
+        <ion-icon name="information-circle-outline"></ion-icon>
+        Los sábados y domingos se cuentan como festivos automáticamente en los
+        cuadrantes.
+      </p>
+    </div>
+
+    <!-- Formulario -->
+    <div class="tarjeta" [formGroup]="form">
+      <h3>
+        {{ modo === 'nuevo' ? 'Nuevo festivo' : modo === 'edicion' ? 'Editando
+        festivo' : 'Festivo seleccionado' }}
+      </h3>
+      <div class="campos">
+        <ion-select
+          label="Día *"
+          labelPlacement="stacked"
+          fill="outline"
+          interface="popover"
+          formControlName="dia"
+        >
+          <ion-select-option *ngFor="let d of dias" [value]="d"
+            >{{ dos(d) }}</ion-select-option
+          >
+        </ion-select>
+        <ion-select
+          label="Mes *"
+          labelPlacement="stacked"
+          fill="outline"
+          interface="popover"
+          formControlName="mes"
+        >
+          <ion-select-option
+            *ngFor="let m of meses; let i = index"
+            [value]="i + 1"
+            >{{ m }}</ion-select-option
+          >
+        </ion-select>
+        <ion-input
+          class="ancho"
+          label="Festividad *"
+          labelPlacement="stacked"
+          fill="outline"
+          placeholder="Ej.: Día de Asturias"
+          formControlName="festividad"
+          errorText="Obligatoria"
+        ></ion-input>
+      </div>
+    </div>
+
+    <!-- Botones -->
+    <div class="acciones">
+      <button
+        class="accion principal"
+        (click)="guardar()"
+        [disabled]="modo === 'vista'"
+      >
+        <ion-icon name="save-outline"></ion-icon>Guardar
+      </button>
+      <button class="accion" (click)="editar()" [disabled]="modo !== 'vista'">
+        <ion-icon name="create-outline"></ion-icon>Editar
+      </button>
+      <button class="accion" (click)="borrar()" [disabled]="modo !== 'vista'">
+        <ion-icon name="trash-outline"></ion-icon>Borrar
+      </button>
+      <button
+        class="accion"
+        (click)="cancelar()"
+        [disabled]="modo === 'nuevo' && form.pristine"
+      >
+        <ion-icon name="close-outline"></ion-icon>Cancelar
+      </button>
+    </div>
+  </div>
+</ion-content>

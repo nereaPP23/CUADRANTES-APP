@@ -20,6 +20,10 @@ const routes: Routes = [
     path: 'turnos',
     loadChildren: () => import('./turnos/turnos.module').then( m => m.TurnosPageModule)
   },
+  {
+    path: 'festivos',
+    loadChildren: () => import('./festivos/festivos.module').then( m => m.FestivosPageModule)
+  },
 ];
 
 @NgModule({
