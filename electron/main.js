@@ -4,6 +4,7 @@ const { initDatabase, getDb } = require("./database");
 const { registrarVigilantes } = require("./vigilantes");
 const { registrarTurnos } = require("./turnos");
 const { registrarFestivos } = require("./festivos");
+const { registrarAjustes } = require("./ajustes");
 
 const isDev = !app.isPackaged;
 
@@ -44,6 +45,7 @@ app.whenReady().then(() => {
   registrarVigilantes();
   registrarTurnos();
   registrarFestivos();
+  registrarAjustes();
   createWindow();
 });
 

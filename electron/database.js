@@ -63,8 +63,16 @@ function initDatabase() {
       turno_codigo TEXT NOT NULL,
       UNIQUE (cuadrante_id, vigilante_id, dia)
     );
+
+    CREATE TABLE IF NOT EXISTS ajustes (
+      clave TEXT PRIMARY KEY,
+      valor TEXT NOT NULL
+    );
   `);
 
+  db.prepare(
+    "INSERT OR IGNORE INTO ajustes (clave, valor) VALUES ('horas_base', '162')",
+  ).run();
   return db;
 }
 

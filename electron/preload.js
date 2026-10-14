@@ -13,4 +13,7 @@ contextBridge.exposeInMainWorld("api", {
   festivosGuardar: (f) => ipcRenderer.invoke("festivos:guardar", f),
   festivosEliminar: (id) => ipcRenderer.invoke("festivos:eliminar", id),
   festivosNacionales: (anio) => ipcRenderer.invoke("festivos:nacionales", anio),
+  ajustesObtener: (clave) => ipcRenderer.invoke("ajustes:obtener", clave),
+  ajustesGuardar: (clave, valor) =>
+    ipcRenderer.invoke("ajustes:guardar", clave, valor),
 });
