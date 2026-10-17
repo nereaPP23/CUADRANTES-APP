@@ -10,6 +10,7 @@ import { AlertController, IonSearchbar, ToastController } from '@ionic/angular';
 import { Vigilante } from '../models/vigilante';
 import { VigilantesService } from '../services/vigilantes.service';
 import { dniValidator, letraDni, limpiarDni } from '../shared/dni';
+import { Router } from '@angular/router';
 
 type Modo = 'vista' | 'nuevo' | 'edicion';
 
@@ -25,6 +26,7 @@ export class VigilantesPage implements OnInit {
   private toastCtrl = inject(ToastController);
   private service = inject(VigilantesService);
   private cdr = inject(ChangeDetectorRef);
+  private router = inject(Router);
 
   @ViewChild('buscador') buscador?: IonSearchbar;
 
@@ -220,7 +222,10 @@ export class VigilantesPage implements OnInit {
   }
 
   irACuadrantes() {
-    this.aviso('Se conectará cuando creemos la sección Cuadrantes');
+    if (!this.actual) return;
+    this.router.navigate(['/cuadrantes'], {
+      queryParams: { vigilante: this.actual.id },
+    });
   }
 
   // ---------- DNI y foto ----------

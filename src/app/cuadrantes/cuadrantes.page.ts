@@ -5,6 +5,7 @@ import {
   inject,
 } from '@angular/core';
 import { AlertController, ToastController } from '@ionic/angular';
+import { ActivatedRoute } from '@angular/router';
 import { DiaMes, FilaCuadrante, Totales } from '../models/cuadrante';
 import { Festivo } from '../models/festivo';
 import { Turno } from '../models/turno';
@@ -41,6 +42,9 @@ export class CuadrantesPage {
   private turnosSrv = inject(TurnosService);
   private festivosSrv = inject(FestivosService);
   private ajustesSrv = inject(AjustesService);
+  private route = inject(ActivatedRoute);
+  private vigilanteInicial =
+    Number(this.route.snapshot.queryParamMap.get('vigilante')) || null;
 
   readonly GOMA = GOMA;
   readonly meses = MESES;
@@ -84,6 +88,16 @@ export class CuadrantesPage {
   // ---------- Ciclo de vida ----------
   async ionViewWillEnter() {
     await this.cargarCatalogos();
+
+    if (this.vigilanteInicial) {
+      const v = this.vigilantes.find((x) => x.id === this.vigilanteInicial);
+      this.vigilanteInicial = null; // solo se aplica una vez
+      if (v) {
+        if (!this.servicio && v.servicio) this.servicio = v.servicio;
+        this.anadirVigilante(v);
+        this.cdr.detectChanges();
+      }
+    }
   }
 
   puedeSalir(): Promise<boolean> {
