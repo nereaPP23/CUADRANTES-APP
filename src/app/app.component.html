@@ -1,8 +1,23 @@
 <ion-app>
-  <ion-split-pane contentId="main">
+  <ion-split-pane contentId="main" [class.compacto]="compacto">
     <ion-menu contentId="main">
       <ion-header>
-        <ion-toolbar><ion-title>Cuadrantes VS</ion-title></ion-toolbar>
+        <ion-toolbar>
+          <ion-buttons slot="start">
+            <ion-button
+              (click)="alternar()"
+              [title]="compacto ? 'Ampliar menú' : 'Reducir menú'"
+            >
+              <ion-icon
+                slot="icon-only"
+                [name]="
+                  compacto ? 'chevron-forward-outline' : 'chevron-back-outline'
+                "
+              ></ion-icon>
+            </ion-button>
+          </ion-buttons>
+          <ion-title *ngIf="!compacto">Cuadrantes VS</ion-title>
+        </ion-toolbar>
       </ion-header>
       <ion-content>
         <ion-list lines="none">
@@ -13,9 +28,10 @@
               [routerLink]="p.url"
               routerDirection="root"
               routerLinkActive="activo"
+              [title]="p.titulo"
             >
               <ion-icon slot="start" [name]="p.icono"></ion-icon>
-              <ion-label>{{ p.titulo }}</ion-label>
+              <ion-label *ngIf="!compacto">{{ p.titulo }}</ion-label>
             </ion-item>
           </ion-menu-toggle>
         </ion-list>

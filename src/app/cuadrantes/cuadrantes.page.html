@@ -1,0 +1,228 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-menu-button></ion-menu-button></ion-buttons>
+    <ion-title>Cuadrantes</ion-title>
+    <ion-chip slot="end" [color]="estadoColor">{{ estadoTexto }}</ion-chip>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="contenedor">
+    <!-- Datos del cuadrante -->
+    <div class="tarjeta datos">
+      <ion-select
+        label="Mes"
+        labelPlacement="stacked"
+        fill="outline"
+        interface="popover"
+        [ngModel]="mes"
+        (ngModelChange)="cambiarMes($event)"
+        [disabled]="cuadranteId !== null"
+      >
+        <ion-select-option
+          *ngFor="let m of meses; let i = index"
+          [value]="i + 1"
+          >{{ m | titlecase }}</ion-select-option
+        >
+      </ion-select>
+      <ion-select
+        label="Año"
+        labelPlacement="stacked"
+        fill="outline"
+        interface="popover"
+        [ngModel]="anio"
+        (ngModelChange)="cambiarAnio($event)"
+        [disabled]="cuadranteId !== null"
+      >
+        <ion-select-option *ngFor="let a of anios" [value]="a"
+          >{{ a }}</ion-select-option
+        >
+      </ion-select>
+      <ion-input
+        label="Servicio"
+        labelPlacement="stacked"
+        fill="outline"
+        placeholder="Ej.: Sdad. de Desarrollo La Curtidora"
+        [(ngModel)]="servicio"
+        (ngModelChange)="modificado = true"
+      ></ion-input>
+      <ion-input
+        label="Puesto"
+        labelPlacement="stacked"
+        fill="outline"
+        [(ngModel)]="puesto"
+        (ngModelChange)="modificado = true"
+      ></ion-input>
+    </div>
+
+    <!-- Botones -->
+    <div class="acciones">
+      <button class="accion" (click)="nuevo()">
+        <ion-icon name="add-circle-outline"></ion-icon>Nuevo cuadrante
+      </button>
+      <button class="accion" (click)="cargar()">
+        <ion-icon name="folder-open-outline"></ion-icon>Cargar cuadrante
+      </button>
+      <button class="accion principal" (click)="guardar()">
+        <ion-icon name="save-outline"></ion-icon>Guardar cuadrante
+      </button>
+      <button
+        class="accion"
+        (click)="borrar()"
+        [disabled]="cuadranteId === null"
+      >
+        <ion-icon name="trash-outline"></ion-icon>Borrar cuadrante
+      </button>
+      <button class="accion" (click)="imprimir()">
+        <ion-icon name="print-outline"></ion-icon>Imprimir cuadrante
+      </button>
+      <span class="sep"></span>
+      <button class="accion" (click)="anadirFila()">
+        <ion-icon name="add-outline"></ion-icon>Añadir fila
+      </button>
+      <button
+        class="accion"
+        (click)="eliminarFila()"
+        [disabled]="filaActiva === null"
+      >
+        <ion-icon name="remove-outline"></ion-icon>Eliminar fila
+      </button>
+    </div>
+
+    <!-- Turno a asignar -->
+    <div class="tarjeta pincel">
+      <span class="rotulo">Turno a asignar</span>
+      <button
+        class="chip-turno"
+        *ngFor="let t of turnos"
+        [class.sel]="pincel === t.codigo"
+        [style.--c]="colorTurno(t.codigo)"
+        (click)="pincel = t.codigo"
+        [title]="'De ' + t.hora_inicio + ' a ' + t.hora_fin"
+      >
+        <b>{{ t.codigo }}</b>
+        <small>{{ t.hora_inicio }}–{{ t.hora_fin }}</small>
+      </button>
+      <button
+        class="chip-turno goma"
+        *ngIf="turnos.length"
+        [class.sel]="pincel === GOMA"
+        (click)="pincel = GOMA"
+      >
+        <ion-icon name="backspace-outline"></ion-icon>
+        <b>Borrar</b>
+      </button>
+      <span class="vacio" *ngIf="!turnos.length"
+        >Aún no hay turnos. Créalos en <a routerLink="/turnos">Turnos</a>.</span
+      >
+      <p class="ayuda">
+        Haz clic o arrastra sobre los días de una fila. Un clic sobre un día con
+        ese mismo turno lo borra (el clic derecho también).
+      </p>
+    </div>
+
+    <!-- Cuadrante -->
+    <div class="tarjeta">
+      <div class="resumen">
+        <span><b>{{ vigilantesEnCuadrante }}</b> vigilante(s)</span>
+        <span>Horas base: <b>{{ horasBase }} h</b></span>
+        <span class="leyenda"><i></i> Fin de semana o festivo</span>
+      </div>
+
+      <div class="scroll">
+        <table class="cuadrante">
+          <thead>
+            <tr>
+              <th class="nombre">Nombre</th>
+              <th
+                *ngFor="let d of dias"
+                class="dia"
+                [class.fest]="d.esFestivo"
+                [title]="d.festivoDesc || (d.finde ? 'Fin de semana' : '')"
+              >
+                {{ d.letra }}<small>{{ d.n }}</small>
+              </th>
+              <th class="tot t1">Total</th>
+              <th class="tot t2">Extras</th>
+              <th class="tot t3">Festivas</th>
+              <th class="tot t4">Noct.</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              *ngFor="let f of filas; trackBy: porClave"
+              [class.activa]="f.clave === filaActiva"
+            >
+              <td class="nombre" (click)="filaActiva = f.clave">
+                <select
+                  [ngModel]="f.vigilanteId"
+                  (ngModelChange)="cambiarVigilante(f, $event)"
+                >
+                  <option [ngValue]="null">— Elegir vigilante —</option>
+                  <option *ngFor="let v of opcionesFila(f)" [ngValue]="v.id">
+                    {{ nombre(v) }}
+                  </option>
+                </select>
+              </td>
+              <td
+                *ngFor="let d of dias"
+                class="celda"
+                [class.fest]="d.esFestivo"
+                [style.background]="f.turnos[d.n] ? colorTurno(f.turnos[d.n]) : null"
+                (mousedown)="iniciar(f, d.n, $event)"
+                (mouseenter)="arrastrar(f, d.n)"
+                (contextmenu)="borrarCelda(f, d.n, $event)"
+              >
+                {{ f.turnos[d.n] }}
+              </td>
+              <td class="tot t1">{{ fmt(f.totales.total) }}</td>
+              <td class="tot t2" [class.extra]="f.totales.extras > 0">
+                {{ fmt(f.totales.extras) }}
+              </td>
+              <td class="tot t3">{{ fmt(f.totales.festivas) }}</td>
+              <td class="tot t4">{{ fmt(f.totales.nocturnas) }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Vigilantes -->
+    <div class="tarjeta">
+      <div class="cab-panel">
+        <h3>
+          Vigilantes
+          <span class="contador">{{ vigilantesVisibles.length }}</span>
+        </h3>
+        <ion-segment [(ngModel)]="vista" class="seg">
+          <ion-segment-button value="todos"
+            ><ion-label>Todos</ion-label></ion-segment-button
+          >
+          <ion-segment-button value="servicio"
+            ><ion-label>Del servicio</ion-label></ion-segment-button
+          >
+        </ion-segment>
+      </div>
+      <div class="chips-vig" *ngIf="vigilantesVisibles.length; else sinVig">
+        <button
+          class="chip-vig"
+          *ngFor="let v of vigilantesVisibles"
+          [class.usado]="estaEnCuadrante(v.id!)"
+          (click)="anadirVigilante(v)"
+        >
+          <ion-icon
+            [name]="estaEnCuadrante(v.id!) ? 'checkmark-circle' : 'add-circle-outline'"
+          ></ion-icon>
+          {{ nombre(v) }}
+        </button>
+      </div>
+      <ng-template #sinVig>
+        <p class="vacio">
+          {{ vista === 'servicio' ? 'Ningún vigilante tiene asignado este
+          servicio.' : 'Aún no hay vigilantes.' }}
+          <a routerLink="/vigilantes">Ir a Vigilantes</a>
+        </p>
+      </ng-template>
+    </div>
+  </div>
+</ion-content>

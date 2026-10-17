@@ -24,6 +24,10 @@ const routes: Routes = [
     path: 'festivos',
     loadChildren: () => import('./festivos/festivos.module').then( m => m.FestivosPageModule)
   },
+  {
+    path: 'cuadrantes',
+    loadChildren: () => import('./cuadrantes/cuadrantes.module').then( m => m.CuadrantesPageModule)
+  },
 ];
 
 @NgModule({

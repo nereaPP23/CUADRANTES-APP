@@ -16,4 +16,8 @@ contextBridge.exposeInMainWorld("api", {
   ajustesObtener: (clave) => ipcRenderer.invoke("ajustes:obtener", clave),
   ajustesGuardar: (clave, valor) =>
     ipcRenderer.invoke("ajustes:guardar", clave, valor),
+  cuadrantesListar: () => ipcRenderer.invoke("cuadrantes:listar"),
+  cuadrantesObtener: (id) => ipcRenderer.invoke("cuadrantes:obtener", id),
+  cuadrantesGuardar: (c) => ipcRenderer.invoke("cuadrantes:guardar", c),
+  cuadrantesEliminar: (id) => ipcRenderer.invoke("cuadrantes:eliminar", id),
 });

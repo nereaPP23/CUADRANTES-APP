@@ -5,6 +5,7 @@ const { registrarVigilantes } = require("./vigilantes");
 const { registrarTurnos } = require("./turnos");
 const { registrarFestivos } = require("./festivos");
 const { registrarAjustes } = require("./ajustes");
+const { registrarCuadrantes } = require("./cuadrantes");
 
 const isDev = !app.isPackaged;
 
@@ -21,6 +22,8 @@ function createWindow() {
       nodeIntegration: false,
     },
   });
+
+  win.maximize();
 
   if (isDev) {
     win.loadURL("http://localhost:8100");
@@ -46,6 +49,7 @@ app.whenReady().then(() => {
   registrarTurnos();
   registrarFestivos();
   registrarAjustes();
+  registrarCuadrantes();
   createWindow();
 });
 

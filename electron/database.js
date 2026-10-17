@@ -68,6 +68,14 @@ function initDatabase() {
       clave TEXT PRIMARY KEY,
       valor TEXT NOT NULL
     );
+
+    CREATE TABLE IF NOT EXISTS cuadrante_filas (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      cuadrante_id INTEGER NOT NULL REFERENCES cuadrantes(id) ON DELETE CASCADE,
+      vigilante_id INTEGER NOT NULL REFERENCES vigilantes(id) ON DELETE CASCADE,
+      orden INTEGER NOT NULL,
+      UNIQUE (cuadrante_id, vigilante_id)
+    );
   `);
 
   db.prepare(
