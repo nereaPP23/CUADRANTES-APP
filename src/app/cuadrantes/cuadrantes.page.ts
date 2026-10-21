@@ -4,7 +4,13 @@ import {
   HostListener,
   inject,
 } from '@angular/core';
-import { AlertController, ToastController } from '@ionic/angular';
+import { ActionSheetController, AlertController, ToastController } from '@ionic/angular';
+import { InformesService } from '../services/informes.service';
+import {
+  InformeCuadrante,
+  generarHtmlCuadrante,
+  nombreArchivoInforme,
+} from '../shared/cuadrante-html';
 import { ActivatedRoute } from '@angular/router';
 import { DiaMes, FilaCuadrante, Totales } from '../models/cuadrante';
 import { Festivo } from '../models/festivo';
@@ -43,6 +49,8 @@ export class CuadrantesPage {
   private festivosSrv = inject(FestivosService);
   private ajustesSrv = inject(AjustesService);
   private route = inject(ActivatedRoute);
+  private actionSheetCtrl = inject(ActionSheetController);
+  private informesSrv = inject(InformesService);
   private vigilanteInicial =
     Number(this.route.snapshot.queryParamMap.get('vigilante')) || null;
 
@@ -508,9 +516,62 @@ export class CuadrantesPage {
     await this.aviso('Cuadrante borrado');
   }
 
-  imprimir() {
-    this.aviso('La impresión y el PDF los añadimos en el siguiente paso');
+  async imprimir() {
+  const informe = this.construirInforme();
+  if (!informe) {
+    await this.aviso('Añade al menos un vigilante al cuadrante', 'warning');
+    return;
   }
+
+  const hoja = await this.actionSheetCtrl.create({
+    header: 'Imprimir cuadrante',
+    buttons: [
+      { text: 'Imprimir', icon: 'print-outline', data: 'imprimir' },
+      { text: 'Guardar como PDF', icon: 'document-outline', data: 'pdf' },
+      { text: 'Cancelar', icon: 'close-outline', role: 'cancel' },
+    ],
+  });
+  await hoja.present();
+  const { data } = await hoja.onDidDismiss();
+  if (data !== 'imprimir' && data !== 'pdf') return;
+
+  const html = generarHtmlCuadrante(informe);
+  const r =
+    data === 'imprimir'
+      ? await this.informesSrv.imprimir(html)
+      : await this.informesSrv.guardarPdf(html, nombreArchivoInforme(informe));
+
+  if (r.ok) {
+    await this.aviso(data === 'pdf' ? `PDF guardado en ${r.ruta}` : 'Enviado a la impresora', 'success');
+  } else if (!r.cancelado) {
+    await this.aviso(r.error || 'No se pudo generar el documento', 'danger');
+  }
+}
+
+private construirInforme(): InformeCuadrante | null {
+  const filas = this.filas.filter((f) => f.vigilanteId);
+  if (!filas.length) return null;
+  this.recalcular();
+
+  const colores: Record<string, string> = {};
+  for (const t of this.turnos) colores[t.codigo] = this.colorTurno(t.codigo);
+
+  return {
+    anio: this.anio,
+    mes: this.mes,
+    servicio: this.servicio.trim(),
+    puesto: this.puesto.trim(),
+    horasBase: this.horasBase,
+    dias: this.dias,
+    filas: filas.map((f) => ({
+      nombre: this.nombreDe(f.vigilanteId),
+      turnos: f.turnos,
+      totales: f.totales,
+    })),
+    turnos: this.turnos,
+    colores,
+  };
+}
 
   // ---------- Estado ----------
   get estadoTexto(): string {
