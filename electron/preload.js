@@ -20,4 +20,6 @@ contextBridge.exposeInMainWorld("api", {
   cuadrantesObtener: (id) => ipcRenderer.invoke("cuadrantes:obtener", id),
   cuadrantesGuardar: (c) => ipcRenderer.invoke("cuadrantes:guardar", c),
   cuadrantesEliminar: (id) => ipcRenderer.invoke("cuadrantes:eliminar", id),
+  informesGuardarPdf: (html, nombre) => ipcRenderer.invoke('informes:guardarPdf', html, nombre),
+  informesImprimir: (html) => ipcRenderer.invoke('informes:imprimir', html),
 });

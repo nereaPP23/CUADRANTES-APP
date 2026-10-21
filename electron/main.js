@@ -6,6 +6,7 @@ const { registrarTurnos } = require("./turnos");
 const { registrarFestivos } = require("./festivos");
 const { registrarAjustes } = require("./ajustes");
 const { registrarCuadrantes } = require("./cuadrantes");
+const { registrarInformes } = require('./informes');
 
 const isDev = !app.isPackaged;
 
@@ -50,6 +51,7 @@ app.whenReady().then(() => {
   registrarFestivos();
   registrarAjustes();
   registrarCuadrantes();
+  registrarInformes();
   createWindow();
 });
 
