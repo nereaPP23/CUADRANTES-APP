@@ -88,4 +88,16 @@ function getDb() {
   return db;
 }
 
-module.exports = { initDatabase, getDb };
+function closeDatabase() {
+  if (db) {
+    db.close();
+    db = null;
+  }
+}
+
+function getDbPath() {
+  return path.join(app.getPath('userData'), 'cuadrantes.db');
+}
+
+module.exports = { initDatabase, getDb, closeDatabase, getDbPath };
+

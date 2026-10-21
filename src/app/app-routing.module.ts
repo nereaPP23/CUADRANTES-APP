@@ -28,6 +28,10 @@ const routes: Routes = [
     path: 'cuadrantes',
     loadChildren: () => import('./cuadrantes/cuadrantes.module').then( m => m.CuadrantesPageModule)
   },
+  {
+    path: 'ajustes',
+    loadChildren: () => import('./ajustes/ajustes.module').then( m => m.AjustesPageModule)
+  },
 ];
 
 @NgModule({

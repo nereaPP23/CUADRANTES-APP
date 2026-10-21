@@ -17,6 +17,7 @@ export class AppComponent {
     { titulo: 'Vigilantes', url: '/vigilantes', icono: 'people-outline' },
     { titulo: 'Turnos', url: '/turnos', icono: 'time-outline' },
     { titulo: 'Festivos', url: '/festivos', icono: 'flag-outline' },
+    { titulo: 'Ajustes', url: '/ajustes', icono: 'settings-outline' },
   ];
 
   private preferencia = localStorage.getItem('menuCompacto') === '1';

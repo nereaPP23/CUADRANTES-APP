@@ -1,0 +1,71 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-menu-button></ion-menu-button></ion-buttons>
+    <ion-title>Ajustes</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="contenedor">
+
+    <!-- Correo -->
+    <div class="tarjeta" [formGroup]="form">
+      <h3><ion-icon name="mail-outline"></ion-icon> Cuenta de correo</h3>
+      <p class="nota">
+        Es la cuenta desde la que se enviarán los cuadrantes. Con Gmail u Outlook suele hacer falta una
+        <b>contraseña de aplicación</b>, no la contraseña normal de la cuenta.
+      </p>
+
+      <div class="campos">
+        <ion-input class="c2" label="Servidor SMTP *" labelPlacement="stacked" fill="outline"
+                   placeholder="smtp.gmail.com" formControlName="host" errorText="Obligatorio"></ion-input>
+        <ion-input label="Puerto *" labelPlacement="stacked" fill="outline" type="number"
+                   formControlName="puerto" (ionInput)="alCambiarPuerto()" errorText="Puerto no válido"></ion-input>
+
+        <ion-input class="c2" label="Usuario *" labelPlacement="stacked" fill="outline"
+                   placeholder="tucorreo@gmail.com" formControlName="usuario" errorText="Obligatorio"></ion-input>
+        <ion-toggle formControlName="seguro" labelPlacement="end">Conexión segura (SSL, puerto 465)</ion-toggle>
+
+        <ion-input class="c2" label="Contraseña" labelPlacement="stacked" fill="outline"
+                   [type]="verPassword ? 'text' : 'password'" autocomplete="new-password"
+                   [placeholder]="tienePassword ? 'Guardada · déjalo vacío para mantenerla' : 'Contraseña o contraseña de aplicación'"
+                   formControlName="password">
+          <ion-input-password-toggle slot="end" *ngIf="false"></ion-input-password-toggle>
+        </ion-input>
+        <ion-button fill="clear" (click)="verPassword = !verPassword" class="ojo">
+          <ion-icon slot="icon-only" [name]="verPassword ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+        </ion-button>
+
+        <ion-input class="c3" label="Remitente (opcional)" labelPlacement="stacked" fill="outline" type="email"
+                   placeholder="Si lo dejas vacío se usa el usuario" formControlName="remitente"
+                   errorText="E-mail no válido"></ion-input>
+      </div>
+
+      <div class="pie">
+        <span class="estado" [class.ok]="tienePassword">
+          <ion-icon [name]="tienePassword ? 'lock-closed-outline' : 'lock-open-outline'"></ion-icon>
+          {{ tienePassword ? 'Contraseña guardada y cifrada' : 'Sin contraseña guardada' }}
+        </span>
+        <ion-button (click)="guardarCorreo()">
+          <ion-icon slot="start" name="save-outline"></ion-icon>Guardar cuenta
+        </ion-button>
+      </div>
+    </div>
+
+    <!-- Copia de seguridad -->
+    <div class="tarjeta">
+      <h3><ion-icon name="shield-checkmark-outline"></ion-icon> Copia de seguridad</h3>
+      <p class="nota">
+        Úsala para pasar tus datos a otro ordenador o para tener una copia de seguridad. Incluye vigilantes,
+        turnos, festivos y cuadrantes.
+      </p>
+      <div class="botones">
+        <button class="accion" (click)="exportar()">
+          <ion-icon name="download-outline"></ion-icon>Exportar copia</button>
+        <button class="accion" (click)="importar()">
+          <ion-icon name="cloud-upload-outline"></ion-icon>Importar copia</button>
+      </div>
+    </div>
+
+  </div>
+</ion-content>
