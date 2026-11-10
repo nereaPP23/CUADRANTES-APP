@@ -20,10 +20,12 @@ contextBridge.exposeInMainWorld("api", {
   cuadrantesObtener: (id) => ipcRenderer.invoke("cuadrantes:obtener", id),
   cuadrantesGuardar: (c) => ipcRenderer.invoke("cuadrantes:guardar", c),
   cuadrantesEliminar: (id) => ipcRenderer.invoke("cuadrantes:eliminar", id),
-  informesGuardarPdf: (html, nombre) => ipcRenderer.invoke('informes:guardarPdf', html, nombre),
-  informesImprimir: (html) => ipcRenderer.invoke('informes:imprimir', html),
-  correoObtener: () => ipcRenderer.invoke('correo:obtener'),
-  correoGuardar: (c) => ipcRenderer.invoke('correo:guardar', c),
-  respaldoExportar: () => ipcRenderer.invoke('respaldo:exportar'),
-  respaldoImportar: () => ipcRenderer.invoke('respaldo:importar'),
+  informesGuardarPdf: (html, nombre) =>
+    ipcRenderer.invoke("informes:guardarPdf", html, nombre),
+  informesImprimir: (html) => ipcRenderer.invoke("informes:imprimir", html),
+  correoObtener: () => ipcRenderer.invoke("correo:obtener"),
+  correoGuardar: (c) => ipcRenderer.invoke("correo:guardar", c),
+  respaldoExportar: () => ipcRenderer.invoke("respaldo:exportar"),
+  respaldoImportar: () => ipcRenderer.invoke("respaldo:importar"),
+  correoEnviar: (m) => ipcRenderer.invoke("correo:enviar", m),
 });

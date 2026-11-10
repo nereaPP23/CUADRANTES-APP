@@ -1,0 +1,140 @@
+.contenedor {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.tarjeta {
+  background: var(--ion-card-background, #fff);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  margin-bottom: 16px;
+  h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+}
+
+.aviso {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  background: rgba(var(--ion-color-warning-rgb), 0.18);
+  ion-icon {
+    font-size: 22px;
+    color: var(--ion-color-warning-shade);
+  }
+  a {
+    margin-left: auto;
+    font-weight: 600;
+  }
+}
+
+.barra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+  ion-select {
+    max-width: 140px;
+  }
+}
+
+.contador {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(var(--ion-color-primary-rgb), 0.15);
+  color: var(--ion-color-primary);
+}
+
+.todos {
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 340px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.fila {
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  background: var(--ion-color-step-50, #f4f5f8);
+  &.sel {
+    border-color: var(--ion-color-primary);
+    background: rgba(var(--ion-color-primary-rgb), 0.08);
+  }
+  ion-checkbox {
+    width: 100%;
+  }
+  .detalle {
+    margin-left: 12px;
+    font-size: 0.8rem;
+    color: var(--ion-color-medium);
+  }
+}
+.vacio {
+  color: var(--ion-color-medium);
+  margin: 0;
+}
+
+.campos {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.nota {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--ion-color-medium);
+}
+
+.acciones {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0 12px;
+}
+.accion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 120px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 12px;
+  background: var(--ion-color-step-100, #eef1f6);
+  color: var(--ion-text-color);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  ion-icon {
+    font-size: 24px;
+  }
+  &:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  &.principal {
+    background: var(--ion-color-primary);
+    color: var(--ion-color-primary-contrast);
+  }
+}

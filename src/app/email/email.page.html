@@ -1,0 +1,125 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-menu-button></ion-menu-button></ion-buttons>
+    <ion-title>Email</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="contenedor">
+    <!-- Aviso si falta la cuenta -->
+    <div class="aviso" *ngIf="!cuentaLista">
+      <ion-icon name="warning-outline"></ion-icon>
+      <span
+        >Todavía no has configurado la cuenta de correo desde la que se
+        envía.</span
+      >
+      <a routerLink="/ajustes">Ir a Ajustes</a>
+    </div>
+
+    <!-- Cuadrantes -->
+    <div class="tarjeta">
+      <div class="barra">
+        <h3>
+          Cuadrantes a enviar
+          <span class="contador">{{ seleccionados.length }}</span>
+        </h3>
+        <ion-select
+          label="Año"
+          labelPlacement="stacked"
+          fill="outline"
+          interface="popover"
+          [value]="anio"
+          (ionChange)="cambiarAnio($event.detail.value)"
+          [disabled]="!anios.length"
+        >
+          <ion-select-option *ngFor="let a of anios" [value]="a"
+            >{{ a }}</ion-select-option
+          >
+        </ion-select>
+      </div>
+
+      <ng-container *ngIf="visibles.length; else vacio">
+        <ion-checkbox
+          class="todos"
+          labelPlacement="end"
+          justify="start"
+          [checked]="todosMarcados"
+          (ionChange)="marcarTodos($event.detail.checked)"
+        >
+          Seleccionar todos los de {{ anio }}
+        </ion-checkbox>
+        <div class="lista">
+          <div
+            class="fila"
+            *ngFor="let c of visibles"
+            [class.sel]="seleccion.has(c.id)"
+          >
+            <ion-checkbox
+              labelPlacement="end"
+              justify="start"
+              [checked]="seleccion.has(c.id)"
+              (ionChange)="marcar(c.id, $event.detail.checked)"
+            >
+              <b>{{ etiqueta(c) }}</b>
+              <span class="detalle"
+                >{{ c.servicio || 'Sin servicio' }} · {{ c.vigilantes }}
+                vigilante(s)</span
+              >
+            </ion-checkbox>
+          </div>
+        </div>
+      </ng-container>
+      <ng-template #vacio>
+        <p class="vacio">
+          Todavía no hay cuadrantes guardados. Crea y guarda uno en
+          <a routerLink="/cuadrantes">Cuadrantes</a>.
+        </p>
+      </ng-template>
+    </div>
+
+    <!-- Mensaje -->
+    <div class="tarjeta campos">
+      <ion-input
+        label="Destinatario(s) *"
+        labelPlacement="stacked"
+        fill="outline"
+        type="email"
+        placeholder="nombre@empresa.com (varios separados por comas)"
+        [(ngModel)]="destinatarios"
+      ></ion-input>
+      <ion-input
+        label="Asunto"
+        labelPlacement="stacked"
+        fill="outline"
+        [(ngModel)]="asunto"
+        (ionInput)="asuntoEditado = true"
+      ></ion-input>
+      <ion-textarea
+        label="Mensaje"
+        labelPlacement="stacked"
+        fill="outline"
+        [rows]="5"
+        [autoGrow]="true"
+        [(ngModel)]="mensaje"
+      ></ion-textarea>
+      <p class="nota">
+        <ion-icon name="attach-outline"></ion-icon>
+        Se adjuntará un PDF por cada cuadrante marcado ({{ seleccionados.length
+        }}).
+      </p>
+    </div>
+
+    <div class="acciones">
+      <button
+        class="accion principal"
+        (click)="enviar()"
+        [disabled]="enviando || !seleccionados.length"
+      >
+        <ion-spinner *ngIf="enviando" name="crescent"></ion-spinner>
+        <ion-icon *ngIf="!enviando" name="paper-plane-outline"></ion-icon>
+        {{ enviando ? 'Enviando…' : 'Enviar' }}
+      </button>
+    </div>
+  </div>
+</ion-content>
