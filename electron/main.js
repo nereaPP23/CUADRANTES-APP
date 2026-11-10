@@ -1,6 +1,6 @@
 const { app, BrowserWindow, ipcMain } = require("electron");
 const path = require("path");
-const { initDatabase, getDb } = require("./database");
+const { initDatabase } = require("./database");
 const { registrarVigilantes } = require("./vigilantes");
 const { registrarTurnos } = require("./turnos");
 const { registrarFestivos } = require("./festivos");
@@ -34,16 +34,8 @@ function createWindow() {
   }
 }
 
-ipcMain.handle("ping", () => "pong desde Electron");
 
-ipcMain.handle("db:test", () => {
-  const tablas = getDb()
-    .prepare(
-      "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'",
-    )
-    .all();
-  return tablas.map((t) => t.name);
-});
+
 
 app.whenReady().then(() => {
   initDatabase();

@@ -1,20 +1,102 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+    <ion-buttons slot="start"><ion-menu-button></ion-menu-button></ion-buttons>
+    <ion-title>Inicio</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
+  <div class="contenedor">
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+    <!-- Saludo -->
+    <div class="saludo">
+      <h1>{{ saludo }} Juanjo</h1>
+      <p>{{ fechaLarga }}</p>
+    </div>
+
+    <!-- Avisos -->
+    <div class="aviso" *ngFor="let a of avisos">
+      <ion-icon name="warning-outline"></ion-icon>
+      <span>{{ a.texto }}</span>
+      <a [routerLink]="a.enlace">{{ a.accion }}</a>
+    </div>
+
+    <!-- Accesos rápidos -->
+    <div class="accesos">
+      <a class="acceso" routerLink="/cuadrantes">
+        <ion-icon name="calendar-outline"></ion-icon>
+        <b>Cuadrantes</b>
+        <small>{{ cuadrantesAnio }} en {{ anio }}</small>
+      </a>
+      <a class="acceso" routerLink="/vigilantes">
+        <ion-icon name="people-outline"></ion-icon>
+        <b>Vigilantes</b>
+        <small>{{ numVigilantes }} registrado(s)</small>
+      </a>
+      <a class="acceso" routerLink="/turnos">
+        <ion-icon name="time-outline"></ion-icon>
+        <b>Turnos</b>
+        <small>{{ numTurnos }} definido(s)</small>
+      </a>
+      <a class="acceso" routerLink="/festivos">
+        <ion-icon name="flag-outline"></ion-icon>
+        <b>Festivos</b>
+        <small>Por año</small>
+      </a>
+      <a class="acceso" routerLink="/email">
+        <ion-icon name="mail-outline"></ion-icon>
+        <b>Email</b>
+        <small>Enviar cuadrantes</small>
+      </a>
+      <a class="acceso" routerLink="/ajustes">
+        <ion-icon name="settings-outline"></ion-icon>
+        <b>Ajustes</b>
+        <small>Correo y copias</small>
+      </a>
+    </div>
+
+    <div class="dos">
+
+      <!-- Cuadrantes del mes -->
+      <div class="tarjeta">
+        <h3>
+          Cuadrantes de {{ nombreMes }}
+          <span class="contador">{{ cuadrantesMes.length }}</span>
+        </h3>
+
+        <div class="lista" *ngIf="cuadrantesMes.length; else sinCuadrante">
+          <div class="fila" *ngFor="let c of cuadrantesMes">
+            <div class="texto">
+              <b>{{ etiqueta(c) }}</b>
+              <small>{{ c.servicio || 'Sin servicio' }} · {{ c.vigilantes }} vigilante(s)</small>
+            </div>
+            <a class="boton" routerLink="/cuadrantes" [queryParams]="{ cuadrante: c.id }">Abrir</a>
+          </div>
+        </div>
+        <ng-template #sinCuadrante>
+          <p class="vacio" *ngIf="cargado">Todavía no has guardado el cuadrante de este mes.</p>
+          <a class="boton principal" routerLink="/cuadrantes">Crear cuadrante</a>
+        </ng-template>
+      </div>
+
+      <!-- Próximos festivos -->
+      <div class="tarjeta">
+        <h3>Próximos festivos</h3>
+        <div class="lista" *ngIf="proximos.length; else sinFestivos">
+          <div class="fila" *ngFor="let f of proximos">
+            <div class="texto">
+              <b>{{ f.fecha | date: 'd MMM' }}</b>
+              <small>{{ f.descripcion }}</small>
+            </div>
+            <span class="cuando">{{ f.cuando }}</span>
+          </div>
+        </div>
+        <ng-template #sinFestivos>
+          <p class="vacio" *ngIf="cargado">No hay festivos próximos. <a routerLink="/festivos">Añadir festivos</a></p>
+        </ng-template>
+        <p class="nota">Los sábados y domingos cuentan como festivos automáticamente.</p>
+      </div>
+
+    </div>
   </div>
 </ion-content>

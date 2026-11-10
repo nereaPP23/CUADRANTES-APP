@@ -51,8 +51,6 @@ export class CuadrantesPage {
   private route = inject(ActivatedRoute);
   private actionSheetCtrl = inject(ActionSheetController);
   private informesSrv = inject(InformesService);
-  private vigilanteInicial =
-    Number(this.route.snapshot.queryParamMap.get('vigilante')) || null;
 
   readonly GOMA = GOMA;
   readonly meses = MESES;
@@ -95,18 +93,26 @@ export class CuadrantesPage {
 
   // ---------- Ciclo de vida ----------
   async ionViewWillEnter() {
-    await this.cargarCatalogos();
+  await this.cargarCatalogos();
 
-    if (this.vigilanteInicial) {
-      const v = this.vigilantes.find((x) => x.id === this.vigilanteInicial);
-      this.vigilanteInicial = null; // solo se aplica una vez
-      if (v) {
-        if (!this.servicio && v.servicio) this.servicio = v.servicio;
-        this.anadirVigilante(v);
-        this.cdr.detectChanges();
-      }
+  const params = this.route.snapshot.queryParamMap;
+  const idCuadrante = Number(params.get('cuadrante')) || null;
+  const idVigilante = Number(params.get('vigilante')) || null;
+
+  if (idCuadrante) {
+    if (idCuadrante !== this.cuadranteId) await this.abrir(idCuadrante);
+    return;
+  }
+
+  if (idVigilante) {
+    const v = this.vigilantes.find((x) => x.id === idVigilante);
+    if (v && !this.estaEnCuadrante(v.id!)) {
+      if (!this.servicio && v.servicio) this.servicio = v.servicio;
+      this.anadirVigilante(v);
+      this.cdr.detectChanges();
     }
   }
+}
 
   puedeSalir(): Promise<boolean> {
     return this.confirmarDescarte();
