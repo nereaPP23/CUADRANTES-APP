@@ -74,7 +74,9 @@ function registrarInformes() {
     }
   });
 
-  async function htmlAPdf(html) {
+}
+
+async function htmlAPdf(html) {
     const win = await ventanaOculta(html);
     try {
       return await win.webContents.printToPDF({
@@ -87,5 +89,4 @@ function registrarInformes() {
       win.destroy();
     }
   }
-}
 module.exports = { registrarInformes, htmlAPdf };
