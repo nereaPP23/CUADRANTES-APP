@@ -2,8 +2,32 @@
   "name": "cuadrantes",
   "version": "0.0.1",
   "main": "electron/main.js",
-  "author": "Ionic Framework",
+  "author": "Nerea Puertas",
   "homepage": "https://ionicframework.com/",
+  "build": {
+    "appId": "com.cuadrantes.vs",
+    "productName": "Cuadrantes VS",
+    "npmRebuild": false,
+    "asarUnpack": [
+      "node_modules/better-sqlite3/**"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**/*",
+      "www/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false
+    }
+  },
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
@@ -13,7 +37,7 @@
     "lint": "ng lint",
     "electron:dev": "concurrently -k \"ionic serve --no-open\" \"wait-on http://localhost:8100 && electron .\"",
     "electron:prod": "ionic build -- --base-href=./ && electron .",
-    "postinstall": "electron-builder install-app-deps"
+    "dist": "ionic build -- --base-href=./ && electron-builder --win"
   },
   "private": true,
   "dependencies": {
@@ -55,5 +79,5 @@
     "vitest": "~4.0.18",
     "wait-on": "^9.5.1"
   },
-  "description": "An Ionic project"
+  "description": "Gestión de cuadrantes de vigilantes"
 }
